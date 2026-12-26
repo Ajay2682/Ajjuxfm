@@ -1,0 +1,2 @@
+# Ajju FM ads.txt
+# The authorized Google AdSense seller line will be added after the AdSense account is created and the site is submitted for review.
