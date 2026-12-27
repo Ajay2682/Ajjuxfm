@@ -181,6 +181,14 @@ section{animation:cardIn .7s cubic-bezier(.2,.8,.25,1) both}
 .wave i{box-shadow:0 0 10px rgba(255,150,30,.55)}
 .bottomnav{box-shadow:0 -18px 44px rgba(0,0,0,.45)}
 @media(prefers-reduced-motion:reduce){.hero img.bg,.ps-art,body::before,body::after{animation:none!important}}
+
+@media(min-width:760px){
+  .hero{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+  .hero .photo{height:auto;min-height:500px}
+  .hero img.bg{object-position:center 18%}
+  .hero .in{display:flex;flex-direction:column;justify-content:center;padding:36px 34px}
+  .hero .cta{align-self:flex-start}
+}
 </style>
 </head>
 <body>
