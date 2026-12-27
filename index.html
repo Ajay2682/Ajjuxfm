@@ -141,6 +141,46 @@ footer{color:var(--faint);text-align:center;padding:28px 16px 8px;font-size:13px
   .pbtn.small{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== Premium Cinematic 3D ===== */
+body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(70px);z-index:-1;pointer-events:none;opacity:.5}
+body::before{width:340px;height:340px;background:rgba(255,122,30,.28);top:-120px;right:-100px;animation:orb 11s ease-in-out infinite alternate}
+body::after{width:300px;height:300px;background:rgba(255,61,127,.16);bottom:8%;left:-130px;animation:orb 14s ease-in-out infinite alternate-reverse}
+@keyframes orb{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-40px,50px,0) scale(1.18)}}
+.logo{transform:perspective(300px) rotateX(8deg) rotateY(-10deg);box-shadow:0 14px 28px rgba(255,138,30,.4),inset 0 2px 3px rgba(255,255,255,.65),inset 0 -6px 10px rgba(120,45,0,.35)}
+.hero{transform-style:preserve-3d;box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 0 1px rgba(255,176,30,.14),0 24px 60px rgba(255,122,30,.14)}
+.hero .photo{overflow:hidden;perspective:900px}
+.hero img.bg{animation:kenburns 18s ease-in-out infinite alternate;will-change:transform}
+@keyframes kenburns{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.13) translateY(-12px)}}
+.hero .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.16) 48%,transparent 62%);transform:translateX(-120%);animation:sweep 6.5s ease-in-out infinite;pointer-events:none}
+@keyframes sweep{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.hero h2{text-shadow:0 4px 0 rgba(0,0,0,.28),0 14px 34px rgba(255,122,30,.28)}
+.cta{position:relative;overflow:hidden;transform:perspective(400px) rotateX(4deg);box-shadow:0 18px 38px rgba(255,138,30,.45),inset 0 2px 3px rgba(255,255,255,.7),inset 0 -7px 12px rgba(120,45,0,.32)}
+.cta:active{transform:scale(.97)}
+.grid{perspective:1100px}
+.card{transform-style:preserve-3d;transition:transform .38s cubic-bezier(.2,.8,.25,1),box-shadow .38s;box-shadow:0 18px 38px rgba(0,0,0,.42);animation:cardIn .55s cubic-bezier(.2,.8,.25,1) both}
+.card:nth-child(2n){animation-delay:.05s}.card:nth-child(3n){animation-delay:.1s}.card:nth-child(4n){animation-delay:.15s}
+@keyframes cardIn{from{opacity:0;transform:translateY(26px) rotateX(9deg) scale(.97)}to{opacity:1;transform:translateY(0) rotateX(0) scale(1)}}
+.card .art img{transition:transform .6s cubic-bezier(.2,.8,.25,1)}
+.card:hover .art img,.card:active .art img{transform:scale(1.09)}
+.card .meta{transform:translateZ(34px)}
+.card .playbtn,.card .fav,.card .livebadge{transform:translateZ(46px)}
+.playbtn{box-shadow:0 14px 30px rgba(255,138,30,.55),inset 0 2px 3px rgba(255,255,255,.7),inset 0 -6px 10px rgba(120,45,0,.35)}
+.chip{backdrop-filter:blur(10px);background:rgba(255,255,255,.045);transition:transform .2s,background .2s}
+.chip:active{transform:scale(.95)}
+.stat{transform:perspective(500px) rotateX(5deg);box-shadow:0 14px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)}
+section{animation:cardIn .7s cubic-bezier(.2,.8,.25,1) both}
+.player{box-shadow:0 26px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,176,30,.16),inset 0 1px 0 rgba(255,255,255,.14)}
+.pbtn.main,.ps-main{box-shadow:0 18px 40px rgba(255,138,30,.55),inset 0 3px 4px rgba(255,255,255,.75),inset 0 -9px 14px rgba(120,45,0,.38)}
+.playing-screen{background:radial-gradient(640px 440px at 50% 108%,rgba(255,138,30,.34),transparent 62%),radial-gradient(420px 320px at 88% 0%,rgba(255,61,127,.18),transparent 60%),linear-gradient(180deg,#201e30,#100f19)}
+.ps-art{animation:float3d 5.5s ease-in-out infinite;transform-style:preserve-3d;box-shadow:0 44px 84px rgba(0,0,0,.68),0 26px 54px rgba(255,122,30,.22)}
+@keyframes float3d{0%,100%{transform:perspective(900px) rotateY(-6deg) rotateX(3deg) translateY(0)}50%{transform:perspective(900px) rotateY(6deg) rotateX(-2deg) translateY(-12px)}}
+.ps-side{transform:perspective(700px) rotateY(24deg);box-shadow:0 24px 44px rgba(0,0,0,.5)}
+.ps-side:last-child{transform:perspective(700px) rotateY(-24deg)}
+.ps-wave i{box-shadow:0 0 12px rgba(255,138,30,.65)}
+.wave i{box-shadow:0 0 10px rgba(255,150,30,.55)}
+.bottomnav{box-shadow:0 -18px 44px rgba(0,0,0,.45)}
+@media(prefers-reduced-motion:reduce){.hero img.bg,.ps-art,body::before,body::after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -739,6 +779,41 @@ function buildWave(el, n, maxH){
 }
 buildWave($("#hero-wave"), 26, 44);
 buildWave($("#ps-wave"), 34, 56);
+
+
+/* Cinematic 3D tilt — card aur hero ungli/mouse ke saath jhukte hain */
+(function(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let raf = null;
+  document.addEventListener("pointermove", e => {
+    const el = e.target.closest(".card, .hero");
+    if(!el) return;
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5;
+    const y = (e.clientY - r.top) / r.height - .5;
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      const max = el.classList.contains("hero") ? 4 : 9;
+      el.style.transform = `perspective(900px) rotateY(${x*max}deg) rotateX(${-y*max}deg) translateY(-3px)`;
+    });
+  }, { passive: true });
+  document.addEventListener("pointerout", e => {
+    const el = e.target.closest(".card, .hero");
+    if(el && !el.contains(e.relatedTarget)) el.style.transform = "";
+  }, { passive: true });
+  /* Hero photo halka parallax scroll par */
+  const photo = document.querySelector(".hero img.bg");
+  let ticking = false;
+  addEventListener("scroll", () => {
+    if(ticking || !photo) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const y = Math.min(scrollY, 520);
+      photo.style.translate = `0 ${y * 0.14}px`;
+      ticking = false;
+    });
+  }, { passive: true });
+})();
 
 setPlayerUI();
 loadStations();
