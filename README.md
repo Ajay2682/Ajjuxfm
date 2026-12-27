@@ -30,3 +30,9 @@ vercel.json     Vercel headers / clean URLs
 
 1. Ye files GitHub repo mein push karo (purana code hata kar).
 2. Vercel project usi repo se connected rakho — push hote hi naya version live ho jayega.
+
+## Design
+
+Dark premium app design — orange waveform, "Live Online Radio" hero jismein
+Mere Aai Baba ki photo hai, genre chips, photo-card station grid, full-screen
+Playing screen aur bottom navigation (Home / Favourites / Stations / Playlist / Profile).
