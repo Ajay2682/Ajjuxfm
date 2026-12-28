@@ -157,6 +157,32 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
 /* Full-screen Playing — design photo jaisa */
 .playing-screen{position:fixed;inset:0;z-index:90;overflow-x:clip;background:radial-gradient(640px 440px at 50% 108%,rgba(242,104,42,.32),transparent 62%),linear-gradient(180deg,#1c1c26,#101016);display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));overflow-y:auto}
 .playing-screen.hidden{display:none!important}
+/* Profile screen — page ke andar hi khulta hai (about.html par nahi jata),
+   isliye gaana band nahi hota. Mini-player aur bottom-nav iske upar rehte hain. */
+.profile-screen{position:fixed;inset:0;z-index:55;overflow-y:auto;background:radial-gradient(640px 420px at 85% -5%,rgba(242,104,42,.18),transparent 60%),linear-gradient(180deg,#1e1e28,#101016);padding:calc(14px + env(safe-area-inset-top)) 16px calc(var(--nav-h) + var(--player-h) + env(safe-area-inset-bottom) + 30px)}
+.pf-wrap{max-width:760px;margin:0 auto}
+.pf-top{display:flex;align-items:center;justify-content:center;position:relative;padding:6px 0 4px}
+.pf-top b{font-size:16px;font-weight:650;color:#e9e4f5}
+.pf-head{text-align:center;margin:20px 0 4px}
+.pf-logo{width:84px;height:84px;margin:0 auto;border-radius:24px;background:var(--grad);display:grid;place-items:center;font-family:var(--font-display);font-weight:900;font-size:40px;color:#1c1206;box-shadow:0 22px 50px rgba(242,104,42,.4)}
+.pf-head h2{font-family:var(--font-display);font-size:28px;margin:14px 0 4px}
+.pf-head p{color:var(--muted);margin:0}
+.pf-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.pf-stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 8px;text-align:center}
+.pf-stat b{display:block;font-family:var(--font-display);font-size:22px}
+.pf-stat span{color:var(--muted);font-size:12px}
+.pf-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:14px;line-height:1.65}
+.pf-card p{color:#e6d9f2;margin:0 0 10px}
+.pf-card p:last-child{margin-bottom:0}
+.pf-item{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:12px;padding:0 18px}
+.pf-item summary{min-height:54px;display:flex;align-items:center;font-weight:750;cursor:pointer;list-style:none}
+.pf-item summary::-webkit-details-marker{display:none}
+.pf-item summary::after{content:"›";margin-left:auto;color:var(--muted);font-size:22px;transition:transform .2s}
+.pf-item[open] summary::after{transform:rotate(90deg)}
+.pf-body{padding:0 0 16px;line-height:1.65;color:#e6d9f2}
+.pf-body p{margin:0 0 10px}
+.pf-body p:last-child{margin-bottom:0}
+.pf-body a{color:#ffb3cd}
 .ps-top{display:flex;align-items:center;justify-content:center;position:relative;padding:6px 0 4px}
 .ps-top b{font-size:16px;font-weight:650;color:#e9e4f5}
 .ps-back{position:absolute;left:0;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#fff;display:grid;place-items:center;cursor:pointer}
@@ -406,7 +432,7 @@ html.lite .reveal{opacity:1;transform:none}
 </main>
 
 <footer>Ajju FM ❤️ Hindi • Marathi • Maharashtra<br>
-<a href="about.html">About</a> • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a> • <a href="contact.html">Contact</a> • <a href="https://instagram.com/ajju_more_18" target="_blank" rel="noopener">Instagram @ajju_more_18</a></footer>
+<a href="#profile" data-info="about">About</a> • <a href="#profile" data-info="privacy">Privacy</a> • <a href="#profile" data-info="terms">Terms</a> • <a href="#profile" data-info="contact">Contact</a> • <a href="https://instagram.com/ajju_more_18" target="_blank" rel="noopener">Instagram @ajju_more_18</a></footer>
 
 <div class="player hidden" id="mini-player" role="region" aria-label="Radio player">
   <div class="row1">
@@ -438,7 +464,7 @@ html.lite .reveal{opacity:1;transform:none}
   <a href="#favourites" data-nav="favourites"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.3-8-11a4.6 4.6 0 0 1 8-3.1A4.6 4.6 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg>Favourites</a>
   <a href="#trending" data-nav="stations"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="9" width="18" height="11" rx="2"/><circle cx="8" cy="14.5" r="2.4"/><path d="M14 13h4M14 17h4M6 9l9-5"/></svg>Stations</a>
   <a href="#recent" data-nav="playlist"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h13v2H4zM4 11h13v2H4zM4 16h8v2H4zM16 15l6 3.5-6 3.5z"/></svg>Playlist</a>
-  <a href="about.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5z"/></svg>Profile</a>
+  <a href="#profile" data-nav="profile"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5z"/></svg>Profile</a>
 </nav>
 
 <div class="playing-screen hidden" id="playing-screen" role="dialog" aria-label="Now playing">
@@ -473,6 +499,58 @@ html.lite .reveal{opacity:1;transform:none}
     <button class="ps-chip" id="ps-fav">♡ Favourite</button>
     <button class="ps-chip" id="ps-sleep">Sleep timer</button>
     <button class="ps-chip" id="ps-share">Share</button>
+  </div>
+</div>
+
+<div class="profile-screen hidden" id="profile-screen" role="dialog" aria-label="Profile">
+  <div class="pf-wrap">
+    <div class="pf-top">
+      <button class="ps-back" id="pf-close" aria-label="Wapas">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <b>Profile</b>
+    </div>
+    <div class="pf-head">
+      <div class="pf-logo" aria-hidden="true">A</div>
+      <h2>Ajju FM</h2>
+      <p>Hindi • Marathi • Maharashtra Live Radio</p>
+    </div>
+    <div class="pf-stats">
+      <div class="pf-stat"><b id="pf-fav">0</b><span>Favourites</span></div>
+      <div class="pf-stat"><b id="pf-recent">0</b><span>Recent suna</span></div>
+      <div class="pf-stat"><b id="pf-total">—</b><span>Live stations</span></div>
+    </div>
+    <div class="pf-card" id="pf-about">
+      <p>Ajju FM — Hindi, Marathi aur Maharashtra ke live FM stations, ek hi jagah.</p>
+      <p>Mere Aai Baba ❤️ Meri takat, meri pehchan.</p>
+    </div>
+    <a class="insta" style="display:flex;width:100%;margin-top:14px" href="https://instagram.com/ajju_more_18" target="_blank" rel="noopener" aria-label="Instagram par ajju_more_18">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>
+      Instagram — ajju_more_18
+    </a>
+    <details class="pf-item" id="pf-privacy">
+      <summary>Privacy Policy</summary>
+      <div class="pf-body">
+        <p>Ajju FM par account ya login nahi hai. Aapke favourites aur recent stations sirf aapke apne phone/browser mein save hote hain (local storage) — woh hamare paas nahi bheje jaate.</p>
+        <p>Radio stations teesri party ke live streams hain; unhe chalane par aapka browser seedha us station ke server se judta hai. Station directory ki jaankari Radio Browser se aati hai.</p>
+        <p>Agar site par vigyapan (ads) dikhte hain, to ad provider apni policy ke hisaab se cookies istemal kar sakta hai.</p>
+      </div>
+    </details>
+    <details class="pf-item" id="pf-terms">
+      <summary>Terms of Use</summary>
+      <div class="pf-body">
+        <p>Ajju FM ek radio directory aur player hai. Sabhi radio stations, unke naam aur unki samagri unke apne malikon ki hai; Ajju FM kisi station ka malik nahi hai aur koi stream host nahi karta.</p>
+        <p>Stations ki uplabdhata unke providers par nirbhar hai — koi channel kabhi bhi band ya badal sakta hai. Hum band channels ko list se hatane ki poori koshish karte hain.</p>
+        <p>Site ka istemal apne jokhim par karein.</p>
+      </div>
+    </details>
+    <details class="pf-item" id="pf-contact">
+      <summary>Contact</summary>
+      <div class="pf-body">
+        <p>Koi station nahi chal raha, galat jaankari hai, ya apna station judwana hai? Humein batayein.</p>
+        <p>GitHub: <a href="https://github.com/Ajay2682/Ajjuxfm" target="_blank" rel="noopener">github.com/Ajay2682/Ajjuxfm</a></p>
+        <p>Hum koshish karte hain ki band ya galat stations jald se jald hata diye jayein.</p>
+      </div>
+    </details>
   </div>
 </div>
 
@@ -931,6 +1009,7 @@ $("#ps-next").addEventListener("click", () => step(1));
 $("#ps-prev").addEventListener("click", () => step(-1));
 $("#ps-sleep").addEventListener("click", cycleSleep);
 $("#ps-close").addEventListener("click", closePlaying);
+$("#pf-close").addEventListener("click", closeProfile);
 $("#mini-player").addEventListener("click", () => { if(state.current) openPlaying(); });
 $("#cta-play").addEventListener("click", () => {
   togglePlay();
@@ -980,6 +1059,35 @@ function closePlaying(){
   if(history.state && history.state.ajju === "playing") history.back();
   else ps.classList.add("hidden");
 }
+/* Profile bhi page ke andar hi khulta hai — dusre page (about.html) par
+   jaane se audio band ho jata tha, ab gaana chalte hue profile dikhta hai. */
+function updateProfileStats(){
+  $("#pf-fav").textContent = favourites.length;
+  $("#pf-recent").textContent = recentIds.length;
+  $("#pf-total").textContent = state.all.size || "—";
+}
+function openProfile(section){
+  const pf = $("#profile-screen");
+  const wasHidden = pf.classList.contains("hidden");
+  pf.classList.remove("hidden");
+  updateProfileStats();
+  const fromNav = state.nav === "profile" ? "home" : state.nav;
+  state.nav = "profile";
+  renderTabs();
+  if(wasHidden) pushNav({ ajju: "profile", fromNav: fromNav }, "#profile");
+  if(section && section !== "about"){
+    const item = $("#pf-" + section);
+    if(item){ item.open = true; item.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  }else if(section === "about"){
+    pf.scrollTop = 0;
+  }
+}
+function closeProfile(){
+  const pf = $("#profile-screen");
+  if(pf.classList.contains("hidden")) return;
+  if(history.state && history.state.ajju === "profile") history.back();
+  else{ pf.classList.add("hidden"); state.nav = "home"; renderTabs(); }
+}
 function clearSearchUI(){
   searchActive = false;
   $("#q").value = "";
@@ -1008,7 +1116,15 @@ window.addEventListener("popstate", e => {
   /* Playing screen sirf tab khuli rahe jab current entry usi ki ho.
      Back par band, Forward par dobara khul jati hai. Radio chalta rehta hai. */
   $("#playing-screen").classList.toggle("hidden", st.ajju !== "playing");
+  $("#profile-screen").classList.toggle("hidden", st.ajju !== "profile");
+  if(st.ajju === "profile"){
+    state.nav = "profile";
+    renderTabs();
+    updateProfileStats();
+    return;
+  }
   if(st.ajju === "search"){
+    if(prev && prev.ajju === "profile"){ state.nav = prev.fromNav || "home"; renderTabs(); }
     if(!searchActive){ $("#q").value = st.q || ""; searchActive = applySearch(st.q || ""); }
     return;
   }
@@ -1033,7 +1149,7 @@ function initNav(){
   else if(h === "trending") state.nav = "stations";
   else if(h === "recent") state.nav = "playlist";
   else state.nav = "home";
-  const cleanHash = (h === "playing" || h === "search") ? "#home" : (location.hash || "#home");
+  const cleanHash = (h === "playing" || h === "search" || h === "profile") ? "#home" : (location.hash || "#home");
   history.replaceState({ ajju: "nav", nav: state.nav, tab: state.tab }, "", cleanHash);
   lastNavState = history.state;
 }
@@ -1041,6 +1157,7 @@ function initNav(){
 /* ---------- Tabs, clicks, search ---------- */
 function setTab(tab, opts){
   opts = opts || {};
+  $("#profile-screen").classList.add("hidden");
   if(searchActive && opts.push !== false) clearSearchUI();
   state.tab = tab;
   if(tab === "favourites") state.nav = "favourites";
@@ -1060,6 +1177,8 @@ function setTab(tab, opts){
 }
 function navTo(nav, opts){
   opts = opts || {};
+  if(nav === "profile"){ openProfile(); return; }
+  $("#profile-screen").classList.add("hidden");
   if(searchActive && opts.push !== false) clearSearchUI();
   state.nav = nav;
   state.tab = nav === "favourites" ? "favourites" : "all";
@@ -1095,6 +1214,8 @@ function toggleFav(id){
   store.set("fav", favourites); renderAll();
 }
 document.addEventListener("click", e => {
+  const infoBtn = e.target.closest("[data-info]");
+  if(infoBtn){ e.preventDefault(); openProfile(infoBtn.getAttribute("data-info")); return; }
   const tabBtn = e.target.closest("[data-tab]");
   if(tabBtn){ setTab(tabBtn.getAttribute("data-tab")); return; }
   const favBtn = e.target.closest("[data-fav]");
@@ -1117,7 +1238,10 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("keydown", e => {
   if(e.key === "Enter" && e.target.classList && e.target.classList.contains("card")) e.target.click();
-  if(e.key === "Escape") closePlaying();
+  if(e.key === "Escape"){
+    if(!$("#playing-screen").classList.contains("hidden")) closePlaying();
+    else closeProfile();
+  }
 });
 document.querySelectorAll(".bottomnav a[data-nav]").forEach(a => a.addEventListener("click", e => {
   e.preventDefault();
