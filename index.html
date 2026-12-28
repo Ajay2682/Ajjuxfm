@@ -681,8 +681,10 @@ function usable(s){
   if(Number(s.ssl_error) === 1) return false;
   /* Mobile browser mein na chalne wale format/playlist hatao (.m3u8 chalega) */
   if(/\.(pls|m3u|asx|wax|wma|ram|ra)(\?|$)/i.test(url)) return false;
-  const codec = String(s.codec || "").toUpperCase();
-  if(codec && !/^(MP3|AAC|AAC\+|OGG|OPUS|HLS|MPEG|MP4|UNKNOWN)$/.test(codec)) return false;
+  /* AIR/Akashvani streams ka codec "AAC,H.264" aata hai — woh chalta hai, use mat hatao */
+  const codec = String(s.codec || "").toUpperCase().trim();
+  if(codec && !codec.split(",").some(c =>
+    /^(MP3|AAC|AAC\+|OGG|OPUS|HLS|MPEG|MP4|UNKNOWN)$/.test(c.trim()))) return false;
   if((Number(s.bitrate) || 0) > 320) return false;
   const f = flags(s);
   if(!f.hindi && !f.marathi) return false;
