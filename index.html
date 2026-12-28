@@ -492,7 +492,7 @@ const audio = $("#audio");
 const PAGE = 30;
 const TABS = [["all","All"],["hindi","Hindi"],["marathi","Marathi"],["maharashtra","Maharashtra"],["favourites","Favourites"]];
 const state = {
-  tab: "all", hindi: [], marathi: [], mh: [], all: new Map(),
+  tab: "all", nav: "home", hindi: [], marathi: [], mh: [], all: new Map(),
   shown: { hindi: PAGE, marathi: PAGE, mh: PAGE },
   city: "Sab", genre: "Trending", queue: [], qi: -1, current: null,
   playing: false, buffering: false, started: false,
@@ -665,7 +665,7 @@ function renderTabs(){
   });
   document.querySelectorAll(".bottomnav a[data-nav]").forEach(a => {
     const nav = a.getAttribute("data-nav");
-    a.classList.toggle("active", state.tab === "favourites" ? nav === "favourites" : nav === "home");
+    a.classList.toggle("active", nav === (state.nav || "home"));
   });
 }
 function renderAll(){
@@ -930,11 +930,11 @@ $("#ps-play").addEventListener("click", togglePlay);
 $("#ps-next").addEventListener("click", () => step(1));
 $("#ps-prev").addEventListener("click", () => step(-1));
 $("#ps-sleep").addEventListener("click", cycleSleep);
-$("#ps-close").addEventListener("click", () => $("#playing-screen").classList.add("hidden"));
-$("#mini-player").addEventListener("click", () => { if(state.current) $("#playing-screen").classList.remove("hidden"); });
+$("#ps-close").addEventListener("click", closePlaying);
+$("#mini-player").addEventListener("click", () => { if(state.current) openPlaying(); });
 $("#cta-play").addEventListener("click", () => {
   togglePlay();
-  if(state.current || trendingList().length) $("#playing-screen").classList.remove("hidden");
+  if(state.current || trendingList().length) openPlaying();
 });
 $("#ps-fav").addEventListener("click", () => { if(state.current) toggleFav(state.current.id); });
 $("#ps-share").addEventListener("click", async () => {
@@ -954,14 +954,129 @@ if("mediaSession" in navigator){
   }
 }
 
+/* ---------- Back button / history ----------
+   Playing screen, tab, bottom-nav aur search — har andar wali screen ki
+   browser history mein entry banti hai, taaki phone ka Back dabane par
+   poori window band na ho, sirf pichhli screen par wapas jaye.
+   Home par Back dabana normal hai (app band hoga), use roka nahi gaya. */
+let lastNavState = null;
+let searchActive = false;
+let closingSearchByClear = false;
+function pushNav(st, hash){
+  history.pushState(st, "", hash);
+  lastNavState = history.state;
+}
+function openPlaying(){
+  const ps = $("#playing-screen");
+  if(!ps.classList.contains("hidden")) return;
+  ps.classList.remove("hidden");
+  pushNav({ ajju: "playing" }, "#playing");
+}
+function closePlaying(){
+  const ps = $("#playing-screen");
+  if(ps.classList.contains("hidden")) return;
+  /* History entry hai to Back se band karo, popstate screen chhupayega.
+     Isse on-screen back button aur phone ka Back ek jaise chalte hain. */
+  if(history.state && history.state.ajju === "playing") history.back();
+  else ps.classList.add("hidden");
+}
+function clearSearchUI(){
+  searchActive = false;
+  $("#q").value = "";
+  $("#search-results").classList.add("hidden");
+  $("#sections").classList.remove("hidden");
+}
+function applySearch(raw){
+  const q = String(raw || "").trim().toLowerCase();
+  const box = $("#search-results"), secs = $("#sections");
+  if(q.length < 2){ box.classList.add("hidden"); secs.classList.remove("hidden"); return false; }
+  const hits = [...state.all.values()].filter(s =>
+    (s.name + " " + s.city + " " + s.state + " " + s.tags).toLowerCase().includes(q)).slice(0, 60);
+  box.classList.remove("hidden"); secs.classList.add("hidden");
+  $("#search-count").textContent = hits.length + " mile";
+  $("#search-sub").textContent = '"' + String(raw || "").trim() + '" ke liye live stations';
+  renderGrid("#grid-search", hits, "Kuch nahi mila. Dusra naam try karo — jaise Mumbai, Pune, Mirchi, Vividh Bharati.");
+  return true;
+}
+window.addEventListener("popstate", e => {
+  const st = e.state || {};
+  const prev = lastNavState;
+  lastNavState = st;
+  /* Search khud clear karke Back bulaya tha — screen pehle se sahi hai,
+     dobara kuch mat badlo (scroll jump nahi hoga). */
+  if(closingSearchByClear){ closingSearchByClear = false; return; }
+  /* Playing screen sirf tab khuli rahe jab current entry usi ki ho.
+     Back par band, Forward par dobara khul jati hai. Radio chalta rehta hai. */
+  $("#playing-screen").classList.toggle("hidden", st.ajju !== "playing");
+  if(st.ajju === "search"){
+    if(!searchActive){ $("#q").value = st.q || ""; searchActive = applySearch(st.q || ""); }
+    return;
+  }
+  if(prev && prev.ajju === "search" && searchActive) clearSearchUI();
+  const fromSearch = !!(prev && prev.ajju === "search");
+  if(st.ajju === "tab"){
+    state.nav = st.nav || (st.tab === "favourites" ? "favourites" : "home");
+    setTab(st.tab, { push: false, smooth: false, scroll: !fromSearch });
+  }else if(st.ajju === "nav"){
+    navTo(st.nav || "home", { push: false, smooth: false, scroll: !fromSearch });
+  }else if(st.ajju !== "playing"){
+    navTo("home", { push: false, smooth: false });
+    return;
+  }
+  if(fromSearch) window.scrollTo(0, prev.scrollY || 0);
+});
+function initNav(){
+  try{ history.scrollRestoration = "manual"; }catch(e){}
+  const h = location.hash.replace("#", "");
+  const tabByHash = { hindi: "hindi", marathi: "marathi", maharashtra: "maharashtra", favourites: "favourites" };
+  if(tabByHash[h]){ state.tab = tabByHash[h]; state.nav = h === "favourites" ? "favourites" : "home"; }
+  else if(h === "trending") state.nav = "stations";
+  else if(h === "recent") state.nav = "playlist";
+  else state.nav = "home";
+  const cleanHash = (h === "playing" || h === "search") ? "#home" : (location.hash || "#home");
+  history.replaceState({ ajju: "nav", nav: state.nav, tab: state.tab }, "", cleanHash);
+  lastNavState = history.state;
+}
+
 /* ---------- Tabs, clicks, search ---------- */
-function setTab(tab){
+function setTab(tab, opts){
+  opts = opts || {};
+  if(searchActive && opts.push !== false) clearSearchUI();
   state.tab = tab;
+  if(tab === "favourites") state.nav = "favourites";
+  else if(state.nav === "favourites") state.nav = "home";
   renderTabs();
   const target = { all: "#trending", hindi: "#hindi", marathi: "#marathi",
                    maharashtra: "#maharashtra", favourites: "#favourites" }[tab];
-  const el = target && $(target);
-  if(el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  if(opts.scroll !== false){
+    const el = target && $(target);
+    if(el) el.scrollIntoView({ behavior: opts.smooth === false ? "auto" : "smooth", block: "start" });
+  }
+  if(opts.push !== false){
+    const cur = history.state || {};
+    const sameScreen = cur.tab === tab && (cur.ajju === "tab" || (tab === "favourites" && cur.ajju === "nav"));
+    if(!sameScreen) pushNav({ ajju: "tab", tab: tab, nav: state.nav }, target || "#home");
+  }
+}
+function navTo(nav, opts){
+  opts = opts || {};
+  if(searchActive && opts.push !== false) clearSearchUI();
+  state.nav = nav;
+  state.tab = nav === "favourites" ? "favourites" : "all";
+  renderTabs();
+  const target = { home: "#home", favourites: "#favourites", stations: "#trending", playlist: "#recent" }[nav] || "#home";
+  if(opts.scroll !== false){
+    if(nav === "home") window.scrollTo({ top: 0, behavior: opts.smooth === false ? "auto" : "smooth" });
+    else{
+      const el = $(target);
+      if(el) el.scrollIntoView({ behavior: opts.smooth === false ? "auto" : "smooth", block: "start" });
+    }
+  }
+  if(opts.push !== false){
+    const cur = history.state || {};
+    const sameScreen = cur.nav === nav && cur.tab === state.tab && (cur.ajju === "nav" || cur.ajju === "tab");
+    if(!sameScreen) pushNav({ ajju: "nav", nav: nav, tab: state.tab }, target);
+  }
 }
 function queueFor(id){
   if(state.tab === "hindi" && state.hindi.some(s => s.id === id)) return state.hindi;
@@ -995,34 +1110,37 @@ document.addEventListener("click", e => {
     const s = stationById(card.getAttribute("data-id"));
     if(!s) return;
     if(state.current && state.current.id === s.id){
-      if(state.playing || state.buffering) $("#playing-screen").classList.remove("hidden");
+      if(state.playing || state.buffering) openPlaying();
       else playStation(s, queueFor(s.id));
     }else playStation(s, queueFor(s.id));
   }
 });
 document.addEventListener("keydown", e => {
   if(e.key === "Enter" && e.target.classList && e.target.classList.contains("card")) e.target.click();
-  if(e.key === "Escape") $("#playing-screen").classList.add("hidden");
+  if(e.key === "Escape") closePlaying();
 });
-document.querySelectorAll(".bottomnav a[data-nav]").forEach(a => a.addEventListener("click", () => {
-  const nav = a.getAttribute("data-nav");
-  if(nav === "favourites") setTab("favourites");
-  else if(state.tab !== "all"){ state.tab = "all"; renderTabs(); }
-  document.querySelectorAll(".bottomnav a[data-nav]").forEach(x => x.classList.toggle("active", x === a));
+document.querySelectorAll(".bottomnav a[data-nav]").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  navTo(a.getAttribute("data-nav"));
 }));
 let searchTimer;
 $("#q").addEventListener("input", e => {
   clearTimeout(searchTimer);
   searchTimer = setTimeout(() => {
-    const q = e.target.value.trim().toLowerCase();
-    const box = $("#search-results"), secs = $("#sections");
-    if(q.length < 2){ box.classList.add("hidden"); secs.classList.remove("hidden"); return; }
-    const hits = [...state.all.values()].filter(s =>
-      (s.name + " " + s.city + " " + s.state + " " + s.tags).toLowerCase().includes(q)).slice(0, 60);
-    box.classList.remove("hidden"); secs.classList.add("hidden");
-    $("#search-count").textContent = hits.length + " mile";
-    $("#search-sub").textContent = '"' + e.target.value.trim() + '" ke liye live stations';
-    renderGrid("#grid-search", hits, "Kuch nahi mila. Dusra naam try karo — jaise Mumbai, Pune, Mirchi, Vividh Bharati.");
+    const raw = e.target.value;
+    const wasActive = searchActive;
+    searchActive = applySearch(raw);
+    if(searchActive && !wasActive){
+      pushNav({ ajju: "search", q: raw.trim(), scrollY: window.scrollY }, "#search");
+    }else if(searchActive && wasActive){
+      history.replaceState(Object.assign({}, history.state, { q: raw.trim() }), "", "#search");
+      lastNavState = history.state;
+    }else if(!searchActive && wasActive && history.state && history.state.ajju === "search"){
+      /* User ne search khud clear kiya — uski history entry bhi hata do,
+         warna agla Back dabane par kuch hota hua nahi lagega. */
+      closingSearchByClear = true;
+      history.back();
+    }
   }, 220);
 });
 
@@ -1093,6 +1211,7 @@ buildWave($("#ps-wave"), 34, 56);
   }
 })();
 
+initNav();
 setPlayerUI();
 renderTabs();
 loadStations();
