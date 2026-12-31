@@ -12,6 +12,14 @@
 <meta property="og:title" content="Ajju FM — Live Online Radio">
 <meta property="og:description" content="Hindi, Marathi aur Maharashtra ke live FM stations — ek tap mein.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://ajju-fm.vercel.app/">
+<meta property="og:image" content="https://ajju-fm.vercel.app/og-image.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ajju FM — Live Online Radio">
+<meta name="twitter:description" content="Hindi, Marathi aur Maharashtra ke live FM stations — ek tap mein.">
+<meta name="twitter:image" content="https://ajju-fm.vercel.app/og-image.svg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +30,7 @@
   --text:#ffffff; --muted:#b9b6c9; --faint:#8f8ca3;
   --accent1:#ffc019; --accent2:#f2682a;
   --grad:linear-gradient(135deg,#ffc019,#f2682a);
-  --radius:24px; --nav-h:68px; --player-h:128px;
+  --radius:24px; --nav-h:68px; --player-h:104px;
   --font-display:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --font-body:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
 }
@@ -30,12 +38,12 @@
 html{scroll-behavior:smooth;overflow-x:clip}
 body{margin:0;font-family:var(--font-body);color:var(--text);min-height:100dvh;overflow-x:clip;
   background:radial-gradient(700px 420px at 90% -5%,rgba(242,104,42,.16),transparent 60%),radial-gradient(600px 500px at -10% 30%,rgba(255,192,25,.07),transparent 60%),var(--bg);
-  padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 26px)}
-body.has-player{padding-bottom:calc(var(--nav-h) + var(--player-h) + env(safe-area-inset-bottom) + 26px)}
+  padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 14px)}
+body.has-player{padding-bottom:calc(var(--nav-h) + var(--player-h) + env(safe-area-inset-bottom) + 14px)}
 a{color:inherit}
 button{font-family:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px;width:100%}
-header{position:sticky;top:0;z-index:40;backdrop-filter:blur(10px);background:rgba(20,20,26,.78);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:40;background:#14141a;border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:11px;padding:11px 0}
 .logo{width:44px;height:44px;border-radius:13px;background:var(--grad);display:grid;place-items:center;font-family:var(--font-display);font-weight:900;font-size:20px;color:#1c1206;box-shadow:0 10px 26px rgba(242,104,42,.35);flex:0 0 auto;transform:perspective(300px) rotateX(8deg) rotateY(-10deg)}
 .brand h1{font-family:var(--font-display);font-size:20px;margin:0}
@@ -78,19 +86,20 @@ header{position:sticky;top:0;z-index:40;backdrop-filter:blur(10px);background:rg
 .insta svg{flex:0 0 auto;color:#ffc019}
 .insta:active{transform:scale(.97)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 4px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 6px;text-align:center;box-shadow:0 14px 30px rgba(0,0,0,.35)}
-.stat b{display:block;font-family:var(--font-display);font-size:clamp(18px,5vw,25px);color:#ffc019}
-.stat span{color:var(--muted);font-size:11.5px}
-.searchbox{position:sticky;top:67px;z-index:35;padding:12px 0 2px;background:linear-gradient(180deg,rgba(20,20,26,.95),rgba(20,20,26,.62) 82%,transparent)}
-.search{display:flex;align-items:center;gap:10px;background:rgba(32,32,41,.88);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;padding:0 14px;min-height:52px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 6px;text-align:center;box-shadow:0 14px 30px rgba(0,0,0,.35);min-height:80px}
+.stat b{display:block;font-family:var(--font-display);font-size:clamp(18px,5vw,25px);color:#ffc019;min-height:1.25em}
+.stat span{color:var(--muted);font-size:12px}
+.searchbox{position:sticky;top:67px;z-index:35;padding:12px 0 10px;background:var(--bg);box-shadow:0 16px 24px -14px rgba(0,0,0,.7)}
+.search{display:flex;align-items:center;gap:10px;background:#202029;border:1px solid var(--line);border-radius:16px;padding:0 14px;min-height:52px}
 .search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font-size:16px;padding:14px 0;font-family:inherit}
-.search input::placeholder{color:var(--faint)}
+.search input::placeholder{color:var(--muted)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 6px;scrollbar-width:none;max-width:100%}
+#tabs,#genre-chips,#city-chips{min-height:62px}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;min-height:44px;display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.28);background:rgba(32,32,41,.9);color:var(--text);padding:9px 17px;border-radius:999px;font-size:14px;font-weight:650;cursor:pointer;text-decoration:none}
 .chip.active{background:var(--grad);border-color:transparent;color:#1c1206;font-weight:800}
 .chip:active{transform:scale(.95)}
-section{padding:24px 0 2px;scroll-margin-top:150px;animation:cardIn .6s cubic-bezier(.2,.8,.25,1) both}
+section{padding:24px 0 2px;scroll-margin-top:154px;animation:cardIn .6s cubic-bezier(.2,.8,.25,1) both}
 .sec-head{display:flex;align-items:flex-end;gap:11px;flex-wrap:wrap}
 .sec-head h3{font-family:var(--font-display);font-size:clamp(22px,5.6vw,31px);margin:0;font-weight:800;line-height:1.2}
 .count{background:rgba(242,104,42,.13);border:1px solid rgba(242,104,42,.35);color:#ffd9ad;padding:4px 10px;border-radius:999px;font-size:12.5px;margin-bottom:3px}
@@ -101,14 +110,18 @@ section{padding:24px 0 2px;scroll-margin-top:150px;animation:cardIn .6s cubic-be
   content-visibility:auto;contain-intrinsic-size:auto 280px}
 .card:nth-child(2n){animation-delay:.05s}.card:nth-child(3n){animation-delay:.1s}.card:nth-child(4n){animation-delay:.15s}
 @keyframes cardIn{from{opacity:0;transform:translateY(26px) rotateX(9deg) scale(.97)}to{opacity:1;transform:translateY(0) rotateX(0) scale(1)}}
-.card .art{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-display);font-weight:900;font-size:44px;color:rgba(255,255,255,.92)}
-.card .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.25,1)}
+.card .art{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-display);font-weight:900;font-size:44px;color:rgba(255,255,255,.95);text-shadow:0 3px 16px rgba(0,0,0,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),inset 0 -70px 90px rgba(0,0,0,.38),inset 0 40px 70px rgba(255,255,255,.10)}
+.art-in{display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.05}
+.art-in .glyph{font-size:24px;color:#ffd9ad;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.player .art .glyph,.ps-side .glyph{display:none}
+.ps-art .glyph{font-size:34px}
+.card .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#1a1a22;transition:transform .6s cubic-bezier(.2,.8,.25,1)}
 .card:hover .art img,.card:active .art img{transform:scale(1.09)}
-.card .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,7,13,.12) 45%,rgba(8,7,13,.88) 92%)}
+.card .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,7,13,.04) 36%,rgba(8,7,13,.68) 70%,rgba(8,7,13,.95) 100%)}
 .card .meta{position:absolute;left:14px;right:62px;bottom:13px;transform:translateZ(34px)}
-.card .name{font-weight:800;font-size:15.5px;line-height:1.28;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 2px 10px rgba(0,0,0,.6)}
-.card .sub{color:#d8d2e8;font-size:12px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card .livebadge{position:absolute;top:12px;left:12px;background:rgba(10,9,16,.72);color:#ffd9ad;font-size:10.5px;font-weight:800;padding:5px 9px;border-radius:999px;transform:translateZ(46px)}
+.card .name{font-weight:800;font-size:15.5px;line-height:1.28;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.card .sub{color:#ece7f7;font-size:12.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .livebadge{position:absolute;top:12px;left:12px;background:rgba(10,9,16,.78);color:#ffd9ad;font-size:11.5px;font-weight:800;padding:5px 9px;border-radius:999px;transform:translateZ(46px)}
 .fav{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(10,9,16,.55);color:#fff;display:grid;place-items:center;cursor:pointer;font-size:18px;z-index:2;transform:translateZ(46px)}
 .fav.on{color:#f2682a}
 .playbtn{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--grad);color:#1c1206;display:grid;place-items:center;cursor:pointer;box-shadow:0 14px 30px rgba(242,104,42,.55);z-index:2;transform:translateZ(46px)}
@@ -119,27 +132,27 @@ section{padding:24px 0 2px;scroll-margin-top:150px;animation:cardIn .6s cubic-be
 .eq i:nth-child(2){animation-delay:.22s}.eq i:nth-child(3){animation-delay:.44s}
 @keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
 .more{display:flex;align-items:center;justify-content:center;min-height:48px;margin:18px auto 4px;background:var(--card);border:1px solid var(--line);color:var(--text);padding:13px 26px;border-radius:999px;font-size:15px;font-weight:700;cursor:pointer}
-.empty{grid-column:1/-1;border:1px dashed var(--line);border-radius:var(--radius);padding:26px 18px;text-align:center;color:var(--muted);line-height:1.6;background:var(--card)}
+.empty{grid-column:1/-1;border:1px dashed var(--line);border-radius:var(--radius);padding:20px 16px;font-size:15px;text-align:center;color:var(--muted);line-height:1.6;background:var(--card)}
 .empty .chip{margin-top:12px}
-.skel{aspect-ratio:.82;border-radius:24px;background:var(--card);animation:skel 1.2s ease-in-out infinite}
+.skel{aspect-ratio:.82;border-radius:24px;border:1px solid var(--line);background:linear-gradient(160deg,#282836,#1a1a23 70%);animation:skel 1.2s ease-in-out infinite}
 @keyframes skel{0%,100%{opacity:.45}50%{opacity:.9}}
 .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
 .why div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
 .why h4{margin:0 0 7px;font-size:16px;color:#ffc019}.why p{margin:0;color:var(--muted);line-height:1.55;font-size:14.5px}
-footer{color:var(--faint);text-align:center;padding:28px 16px 8px;font-size:13px;line-height:1.9}
-footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+footer{color:var(--muted);text-align:center;padding:26px 16px 2px;font-size:13px;line-height:1.7}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px}
 /* Sticky player — sirf station select/play hone par dikhta hai */
 .player{position:fixed;left:10px;right:10px;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 8px);z-index:60;max-width:900px;margin:0 auto;
   background:rgba(32,32,41,.92);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);border-radius:20px;
-  box-shadow:0 26px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,192,25,.16);padding:9px 11px 7px;cursor:pointer}
+  box-shadow:0 26px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,192,25,.16);padding:8px 11px 6px;cursor:pointer}
 .player .row1{display:flex;align-items:center;gap:9px}
-.player .art{width:50px;height:50px;border-radius:13px;flex:0 0 auto;display:grid;place-items:center;font-family:var(--font-display);font-weight:900;position:relative;overflow:hidden;color:#fff}
+.player .art{width:46px;height:46px;border-radius:13px;flex:0 0 auto;display:grid;place-items:center;font-family:var(--font-display);font-weight:900;position:relative;overflow:hidden;color:#fff}
 .player .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pmeta{flex:1;min-width:0}
-.pname{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pname{font-weight:800;font-size:15px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .pstatus{color:var(--muted);font-size:12.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
-.pbtn.main{width:54px;height:54px;background:var(--grad);border:0;color:#1c1206;box-shadow:0 10px 26px rgba(242,104,42,.45)}
+.pbtn.main{width:50px;height:50px;background:var(--grad);border:0;color:#1c1206;box-shadow:0 10px 26px rgba(242,104,42,.45)}
 .pbtn:disabled{opacity:.4}
 .player .row2{display:flex;align-items:center;gap:10px;padding:2px 4px 0}
 .player .peq{display:flex;gap:2.5px;align-items:flex-end;height:16px;flex:0 0 auto}
@@ -147,11 +160,11 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
 .player.playing .peq i{animation:eq .85s ease-in-out infinite}
 .player.playing .peq i:nth-child(2){animation-delay:.18s}.player.playing .peq i:nth-child(3){animation-delay:.36s}.player.playing .peq i:nth-child(4){animation-delay:.54s}
 .vol{display:flex;align-items:center;gap:8px;flex:1;min-width:0;color:var(--muted);font-size:12px;font-weight:700}
-.vol input[type=range]{flex:1;min-width:0;height:44px;accent-color:#f2682a;cursor:pointer;margin:0}
+.vol input[type=range]{flex:1;min-width:0;height:32px;accent-color:#f2682a;cursor:pointer;margin:0}
 .spin{width:20px;height:20px;border:3px solid rgba(28,18,6,.3);border-top-color:#1c1206;border-radius:50%;animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 .bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:61;background:rgba(20,20,26,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;padding:7px 6px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -18px 44px rgba(0,0,0,.45)}
-.bottomnav a{flex:1;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;color:var(--faint);font-size:11px;font-weight:650;padding:4px 0}
+.bottomnav a{flex:1;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;color:var(--muted);font-size:11.5px;font-weight:650;padding:4px 0}
 .bottomnav a.active{color:#f2682a}
 .toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(var(--nav-h) + var(--player-h) + 24px + env(safe-area-inset-bottom));z-index:80;background:#202029;border:1px solid var(--line);color:var(--text);padding:12px 18px;border-radius:14px;font-size:14px;max-width:min(92vw,520px);text-align:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 16px 44px rgba(0,0,0,.5)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -201,7 +214,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
 .ps-wave i{width:4px;flex:0 0 auto;border-radius:3px;background:linear-gradient(180deg,#ffc019,#f2682a);box-shadow:0 0 12px rgba(242,104,42,.6);transform-origin:center}
 .ps-wave.playing i{animation:wv 1s ease-in-out infinite}
 .ps-controls{display:flex;align-items:center;justify-content:center;gap:30px;margin-top:14px}
-.ps-btn{background:none;border:0;color:#e9e4f5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:11.5px;cursor:pointer;min-width:64px;min-height:56px}
+.ps-btn{background:none;border:0;color:#e9e4f5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:12px;cursor:pointer;min-width:64px;min-height:56px}
 .ps-main{width:82px;height:82px;border-radius:50%;border:0;background:var(--grad);color:#1c1206;display:grid;place-items:center;cursor:pointer;box-shadow:0 20px 44px rgba(242,104,42,.45)}
 .ps-vol{display:flex;align-items:center;gap:10px;max-width:380px;width:100%;margin:20px auto 0;color:var(--muted);font-size:12.5px;font-weight:700}
 .ps-vol input[type=range]{flex:1;min-width:0;height:44px;accent-color:#f2682a;cursor:pointer;margin:0}
@@ -318,21 +331,21 @@ section{animation:none}
   .card{aspect-ratio:.92;border-radius:18px;contain-intrinsic-size:auto 190px}
   .card .art{font-size:32px}
   .card .name{font-size:13.5px}
-  .card .sub{font-size:11px}
-  .card .meta{left:10px;right:52px;bottom:10px}
-  .card .livebadge{top:8px;left:8px;font-size:9.5px;padding:4px 7px}
+  .card .sub{font-size:12px}
+  .card .meta{left:10px;right:54px;bottom:10px}
+  .card .livebadge{top:8px;left:8px;font-size:11px;padding:4px 8px}
   .fav,.playbtn{width:40px;height:40px}
   .fav{top:6px;right:6px}
   .playbtn{right:8px;bottom:8px}
   .eq{left:10px;bottom:58px}
   .stats{grid-template-columns:repeat(2,1fr)}
-  section{padding:18px 0 2px;scroll-margin-top:140px}
+  section{padding:18px 0 2px;scroll-margin-top:154px}
   .sec-head h3{font-size:22px}
   .chips{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
   .chip{min-height:42px;padding:8px 15px}
-  .bottomnav a{font-size:10.5px;min-height:50px}
+  .bottomnav a{font-size:11.5px;min-height:50px}
   .hero .frame{width:min(100%,86vw,46dvh)}
-  .vol input[type=range]{height:36px}
+  .vol input[type=range]{height:30px}
   button,a,.card,.chip{touch-action:manipulation}
 }
 @media(max-width:640px){
@@ -348,7 +361,7 @@ section{animation:none}
    Blur, bhaari shadow aur lagatar animation band; look wahi, scroll smooth. */
 html.lite body{background:var(--bg)}
 html.lite header,html.lite .bottomnav,html.lite .player,html.lite .search{backdrop-filter:none;-webkit-backdrop-filter:none}
-html.lite header{background:rgba(20,20,26,.97)}
+html.lite header{background:#14141a}
 html.lite .bottomnav{background:#14141c;box-shadow:0 -6px 20px rgba(0,0,0,.4)}
 html.lite .player{background:#202029;box-shadow:0 10px 28px rgba(0,0,0,.5)}
 html.lite .search{background:#202029}
@@ -419,7 +432,7 @@ html.lite .ps-art::after,html.lite .ps-artwrap::before,html.lite .ps-main::after
   <div class="searchbox">
     <label class="search">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-      <input id="q" type="search" placeholder="Station ya sheher khojo — Mumbai, Pune, Mirchi…" autocomplete="off">
+      <input id="q" type="search" placeholder="Station ya sheher khojo…" autocomplete="off">
     </label>
   </div>
 
@@ -438,28 +451,28 @@ html.lite .ps-art::after,html.lite .ps-artwrap::before,html.lite .ps-main::after
       <div class="sec-head"><h3>Choose a genre you like<br>or radio station</h3></div>
       <div class="chips" id="genre-chips"></div>
       <p class="sec-sub" id="trending-sub" style="margin-top:10px;font-size:16px;color:#fff;font-weight:700">Trending Online Radio</p>
-      <div class="grid" id="grid-trending"></div>
+      <div class="grid" id="grid-trending"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
     </section>
 
     <section id="hindi" data-tab-section="hindi">
-      <div class="sec-head"><h3>🇮🇳 Hindi FM — Pure India</h3><span class="count" id="count-hindi">loading…</span></div>
+      <div class="sec-head"><h3>🇮🇳 Hindi FM — Pure India</h3><span class="count" id="count-hindi">—</span></div>
       <p class="sec-sub">Bollywood • Retro • News • Bhakti • AIR</p>
-      <div class="grid" id="grid-hindi"></div>
+      <div class="grid" id="grid-hindi"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
       <button class="more hidden" data-more="hindi">Aur Hindi stations dikhao</button>
     </section>
 
     <section id="marathi" data-tab-section="marathi">
-      <div class="sec-head"><h3>Marathi FM Radio</h3><span class="count" id="count-marathi">loading…</span></div>
+      <div class="sec-head"><h3>Marathi FM Radio</h3><span class="count" id="count-marathi">—</span></div>
       <p class="sec-sub">Gaane • Abhang • Batmya</p>
-      <div class="grid" id="grid-marathi"></div>
+      <div class="grid" id="grid-marathi"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
       <button class="more hidden" data-more="marathi">Aur Marathi stations dikhao</button>
     </section>
 
     <section id="maharashtra" data-tab-section="maharashtra">
-      <div class="sec-head"><h3>Maharashtra — All FM</h3><span class="count" id="count-mh">loading…</span></div>
+      <div class="sec-head"><h3>Maharashtra — All FM</h3><span class="count" id="count-mh">—</span></div>
       <p class="sec-sub">Mumbai • Pune • Nagpur • Nashik • Kolhapur</p>
       <div class="chips" id="city-chips"></div>
-      <div class="grid" id="grid-mh"></div>
+      <div class="grid" id="grid-mh"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
       <button class="more hidden" data-more="mh">Aur Maharashtra stations dikhao</button>
     </section>
 
@@ -471,6 +484,7 @@ html.lite .ps-art::after,html.lite .ps-artwrap::before,html.lite .ps-main::after
 
     <section id="recent" data-tab-section="all">
       <div class="sec-head"><h3>Recent suna</h3><span class="count" id="count-recent">0</span></div>
+      <p class="sec-sub">Jo station sunoge, woh yahan milega — ek tap mein dobara chalao.</p>
       <div class="grid" id="grid-recent"></div>
     </section>
 
@@ -478,7 +492,7 @@ html.lite .ps-art::after,html.lite .ps-artwrap::before,html.lite .ps-main::after
 </main>
 
 <footer>Ajju FM ❤️ Hindi • Marathi • Maharashtra<br>
-<a href="#profile" data-info="about">About</a> • <a href="#profile" data-info="privacy">Privacy</a> • <a href="#profile" data-info="terms">Terms</a> • <a href="#profile" data-info="contact">Contact</a> • <a href="https://instagram.com/ajju_more_18" target="_blank" rel="noopener">Instagram @ajju_more_18</a></footer>
+<a href="#profile" data-info="about">About</a> • <a href="#profile" data-info="privacy">Privacy</a> • <a href="#profile" data-info="terms">Terms</a> • <a href="#profile" data-info="contact">Contact</a><br><a href="https://instagram.com/ajju_more_18" target="_blank" rel="noopener">Instagram @ajju_more_18</a></footer>
 
 <div class="player hidden" id="mini-player" role="region" aria-label="Radio player">
   <div class="row1">
@@ -711,6 +725,16 @@ function dedupeByUrl(list){
   }
   return [...seen.values()];
 }
+/* Ek hi naam wala station ek section mein ek hi baar — All/search/counts
+   waise ke waise, sirf dikhne wali list saaf. */
+function dedupeByName(list){
+  const seen = new Set();
+  return list.filter(s => {
+    const k = s.name.toLowerCase().replace(/[^a-z0-9]/g, "");
+    if(!k || seen.has(k)) return false;
+    seen.add(k); return true;
+  });
+}
 const MIRRORS = ["https://de1.api.radio-browser.info", "https://de2.api.radio-browser.info", "https://fi1.api.radio-browser.info"];
 async function api(params){
   const q = new URLSearchParams({ countrycode: "IN", hidebroken: "true", order: "clickcount", reverse: "true", ...params });
@@ -774,10 +798,10 @@ function cardHTML(s){
   const isPlaying = state.current && state.current.id === s.id;
   const place = s.city || s.state || "India";
   return '<div class="card ' + (isPlaying ? "playing" : "") + '" data-id="' + esc(s.id) + '" role="button" tabindex="0" aria-label="' + esc(s.name) + ' chalao">' +
-    '<div class="art" style="background:' + gradFor(s.id) + '">' + esc(initials(s.name)) +
+    '<div class="art" style="background:' + gradFor(s.id) + '"><span class="art-in"><span class="glyph" aria-hidden="true">♪</span><b>' + esc(initials(s.name)) + '</b></span>' +
       (s.favicon ? '<img src="' + esc(s.favicon) + '" alt="" loading="lazy" decoding="async" fetchpriority="low" onerror="this.remove()">' : "") + '</div>' +
     '<div class="shade"></div>' +
-    '<span class="livebadge">● LIVE</span>' +
+    '<span class="livebadge">LIVE</span>' +
     '<button class="fav ' + (isFav ? "on" : "") + '" data-fav="' + esc(s.id) + '" aria-label="Favourite">' + (isFav ? "♥" : "♡") + '</button>' +
     '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>' +
     '<div class="meta"><div class="name">' + esc(s.name) + '</div>' +
@@ -790,15 +814,15 @@ function cardHTML(s){
 function renderGrid(sel, list, emptyMsg){
   $(sel).innerHTML = list.length ? list.map(cardHTML).join("") : '<div class="empty">' + emptyMsg + '</div>';
 }
-function mhFiltered(){ return state.city === "Sab" ? state.mh : state.mh.filter(s => s.city === state.city); }
+function mhFiltered(){ return dedupeByName(state.city === "Sab" ? state.mh : state.mh.filter(s => s.city === state.city)); }
 function trendingList(){
   /* Popular + mobile par halka (64–128 kbps) station upar, bhaari/HLS thoda neeche */
   const score = s => (s.clicks * 2 + s.votes) *
     (s.bitrate >= 48 && s.bitrate <= 128 ? 1.15 : s.bitrate > 192 ? 0.8 : 1) * (s.hls ? 0.9 : 1);
-  const all = [...state.all.values()].sort((a, b) => score(b) - score(a));
+  const all = dedupeByName([...state.all.values()].sort((a, b) => score(b) - score(a)));
   if(state.genre === "Trending") return all.slice(0, 12);
-  if(state.genre === "Marathi") return state.marathi.slice(0, 12);
-  if(state.genre === "Maharashtra") return state.mh.slice(0, 12);
+  if(state.genre === "Marathi") return dedupeByName(state.marathi).slice(0, 12);
+  if(state.genre === "Maharashtra") return dedupeByName(state.mh).slice(0, 12);
   const g = GENRES.find(x => x[0] === state.genre);
   const rx = g && g[1];
   const hits = rx ? all.filter(s => rx.test((s.name + " " + s.tags).toLowerCase())) : all;
@@ -812,7 +836,7 @@ function renderTabs(){
   const c = tabCounts();
   $("#tabs").innerHTML = TABS.map(([id, label]) =>
     '<button class="chip ' + (state.tab === id ? "active" : "") + '" data-tab="' + id + '">' + label +
-    (state.loaded || id === "favourites" ? " (" + c[id] + ")" : "") + '</button>').join("");
+    (state.loaded || id === "favourites" ? " (" + c[id] + ")" : " (—)") + '</button>').join("");
   document.querySelectorAll("[data-tab-section]").forEach(sec => {
     const t = sec.getAttribute("data-tab-section");
     sec.classList.toggle("hidden", !(state.tab === "all" || state.tab === t));
@@ -845,7 +869,7 @@ function renderMH(){
 function renderMore(key){
   const prev = state.shown[key];
   state.shown[key] += PAGE;
-  const list = key === "hindi" ? state.hindi : key === "marathi" ? state.marathi : mhFiltered();
+  const list = key === "hindi" ? dedupeByName(state.hindi) : key === "marathi" ? dedupeByName(state.marathi) : mhFiltered();
   const grid = $(key === "hindi" ? "#grid-hindi" : key === "marathi" ? "#grid-marathi" : "#grid-mh");
   grid.insertAdjacentHTML("beforeend", list.slice(prev, state.shown[key]).map(cardHTML).join(""));
   document.querySelector('[data-more="' + key + '"]').classList.toggle("hidden", state.shown[key] >= list.length);
@@ -870,11 +894,11 @@ function refreshPlayingUI(){
 function renderAll(){
   updateCounts();
   renderTrending();
-  renderGrid("#grid-hindi", state.hindi.slice(0, state.shown.hindi), "Abhi koi Hindi station live nahi mila.");
-  renderGrid("#grid-marathi", state.marathi.slice(0, state.shown.marathi), "Abhi koi Marathi station live nahi mila.");
+  renderGrid("#grid-hindi", dedupeByName(state.hindi).slice(0, state.shown.hindi), "Abhi koi Hindi station live nahi mila.");
+  renderGrid("#grid-marathi", dedupeByName(state.marathi).slice(0, state.shown.marathi), "Abhi koi Marathi station live nahi mila.");
   renderMH();
-  document.querySelector('[data-more="hindi"]').classList.toggle("hidden", state.shown.hindi >= state.hindi.length);
-  document.querySelector('[data-more="marathi"]').classList.toggle("hidden", state.shown.marathi >= state.marathi.length);
+  document.querySelector('[data-more="hindi"]').classList.toggle("hidden", state.shown.hindi >= dedupeByName(state.hindi).length);
+  document.querySelector('[data-more="marathi"]').classList.toggle("hidden", state.shown.marathi >= dedupeByName(state.marathi).length);
   renderCities(); renderFavRecent(); renderTabs(); syncPlayingScreen();
   lastCardId = state.current ? state.current.id : null;
 }
@@ -895,7 +919,7 @@ function renderFavRecent(){
   const recents = recentIds.map(stationById).filter(Boolean);
   $("#count-fav").textContent = favs.length;
   $("#count-recent").textContent = recents.length;
-  renderGrid("#grid-fav", favs, "Abhi koi favourite nahi hai. Kisi station par ♡ dabao.");
+  renderGrid("#grid-fav", favs, "Abhi koi favourite nahi hai.<br>Kisi station par <span style=\"white-space:nowrap\">♡ dil</span> dabao, woh yahan save hoga.");
   renderGrid("#grid-recent", recents, "Jo station sunoge, woh yahan dikhega.");
 }
 function remember(s){
@@ -909,7 +933,7 @@ function remember(s){
 /* ---------- Player: smooth play, band channel par agla apne aap ---------- */
 function artHTML(s, fallback){
   if(!s) return fallback || "♪";
-  return esc(initials(s.name)) + (s.favicon ? '<img src="' + esc(s.favicon) + '" alt="" loading="lazy" decoding="async" fetchpriority="low" onerror="this.remove()">' : "");
+  return '<span class="art-in"><span class="glyph" aria-hidden="true">♪</span><b>' + esc(initials(s.name)) + '</b></span>' + (s.favicon ? '<img src="' + esc(s.favicon) + '" alt="" loading="lazy" decoding="async" fetchpriority="low" onerror="this.remove()">' : "");
 }
 function setPlayerUI(status){
   const s = state.current;
@@ -1259,8 +1283,8 @@ function applySearch(raw){
   const q = String(raw || "").trim().toLowerCase();
   const box = $("#search-results"), secs = $("#sections");
   if(q.length < 2){ box.classList.add("hidden"); secs.classList.remove("hidden"); return false; }
-  const hits = [...state.all.values()].filter(s =>
-    (s.name + " " + s.city + " " + s.state + " " + s.tags).toLowerCase().includes(q)).slice(0, 40);
+  const hits = dedupeByName([...state.all.values()].filter(s =>
+    (s.name + " " + s.city + " " + s.state + " " + s.tags).toLowerCase().includes(q))).slice(0, 40);
   box.classList.remove("hidden"); secs.classList.add("hidden");
   $("#search-count").textContent = hits.length + " mile";
   $("#search-sub").textContent = '"' + String(raw || "").trim() + '" ke liye live stations';
